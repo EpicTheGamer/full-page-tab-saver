@@ -6,9 +6,7 @@ A desktop Chromium extension for collecting loaded web pages into organized loca
 
 ## The problem
 
-I originally needed a more efficient way to collect lyrics from web pages for album analysis. I already had a separate Lyric Sheet Builder for converting collected material into readable lyric sheets, but collecting the source pages was still repetitive. Full Page Tab Saver addresses that collection step and works independently as a general-purpose page-saving tool. It does not convert pages into lyric sheets.
-
-Saving multiple tabs individually is repetitive. An earlier release also produced UUID-style filenames when a separate download-manager extension overrode the requested filename. The pages had been captured; the naming mechanism was the problem.
+I originally built this to collect source pages for album analysis. Saving them one at a time was repetitive, and a download manager sometimes replaced the descriptive filenames with random-looking IDs. The pages were captured correctly; keeping them organized was the problem.
 
 ## The design decision
 
@@ -22,11 +20,11 @@ The project reflects my interest in workflow analysis, choosing the right integr
 2. Choose **Load unpacked** and select the directory containing `manifest.json`. Disable older copies to avoid conflicts.
 3. For a safe local demo, run `python -m http.server 8000 --bind 127.0.0.1 --directory examples` from this directory. Open `http://127.0.0.1:8000/project-notes.html` and `http://127.0.0.1:8000/research-notes.html` in a dedicated browser window.
 4. Click the extension icon, select **Current window only**, and click **Choose folder and save (recommended)**. In the saver tab choose a destination.
-5. Inspect `Saved Tabs/<timestamp>/`. Expect numbered, descriptive `.html` files and `000 - Summary.html` for the captured tabs. This is a proposed manual acceptance test; see the verification notes for tests actually executed.
+5. Inspect `Saved Tabs/<timestamp>/`. Expect numbered, descriptive `.html` files and `000 - Summary.html` for the captured tabs.
 
-## Additional workflow: album capture
+## Optional album capture
 
-The album feature lets an operator review discovered track links, edit the selection and confirm before capture. It records individual capture statuses and stops at access challenges, wrong pages, errors, cancellation or timeouts rather than bypassing them. Version 1.2.0 also implements a token-based loopback handoff to a separate local application, Album Link Studio 1.3.0. That application is not included here. The generic saver does not depend on it. The optional album workflow, including discovery on supported Genius pages, grew out of the original music-analysis use case. Neither Album Link Studio nor the separate, pre-existing Lyric Sheet Builder is required for ordinary tab saving; lyric-sheet conversion is outside this extension’s scope. Live integration compatibility remains unverified.
+On supported Genius album pages, review and confirm the tracks before capture. The extension reports what was saved and stops at access challenges rather than bypassing them. It can also send album captures to Album Link Studio, a separate desktop app that isn’t included or needed for ordinary tab saving. The full handoff hasn’t been verified.
 
 ## Implementation and verification
 
@@ -37,7 +35,7 @@ The album feature lets an operator review discovered track links, edit the selec
 | `album-dom.js`, `album.js` | Track discovery, human confirmation, capture and status tracking |
 | `bridge-content.js`, `bridge-worker.js` | Local handoff validation and opening the review page |
 
-The earlier v1.0.3 direct-folder workaround was reported working in the user's Chrome. For this v1.2.0 package, all JavaScript files passed syntax checks and both bundled offline Chromium test suites passed. The tests exercise fixture-based discovery, page inspection, and mocked handoff behavior, not the actual unpacked extension or live external sites. See [VERIFICATION.md](VERIFICATION.md) for the commands and scope.
+In Windows Chromium, the unpacked v1.2.0 extension saved both fictional demo pages twice, with the expected filenames and summaries in two separate folders. This headless test used browser-managed storage instead of the native Windows folder picker. All six JavaScript syntax checks and both bundled offline test suites also passed. See [VERIFICATION.md](VERIFICATION.md) for test details and limits.
 
 ## Privacy and limitations
 
@@ -45,6 +43,6 @@ The earlier v1.0.3 direct-folder workaround was reported working in the user's C
 - Browser-internal and other restricted pages may be skipped. Direct folder writes require supported browser APIs and explicit folder selection.
 - The extension requests broad host access to support saving arbitrary web tabs. Review its permissions before installation. This is a development/demo build, not a store-reviewed release.
 - The optional album workflow is for content the operator has permission to save; no captured lyrics, real browsing history, or private manifests are included in this repository.
-- No formal time-savings benchmark was collected. Current live Chrome/Edge, external site compatibility and the full desktop handoff still require local validation.
+- No formal time-savings benchmark was collected. The native folder picker in desktop Chrome and Edge, live external site compatibility, and the optional desktop handoff remain unverified.
 
 See [release history](docs/RELEASE_HISTORY.md) for the original version notes. No open-source license is asserted by this portfolio preparation; review licensing before public distribution.
