@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+Saved Tabs/
+genius_album.json
+*.log
+.env

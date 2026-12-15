@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genius album lyrics capture</title><link rel="stylesheet" href="saver.css"><link rel="stylesheet" href="album.css"></head><body><main>
+<h1>Save Genius album lyrics</h1><p>Review the tracklist from your open Genius album page. Save the selected rendered pages to an album folder for Album Link Studio.</p>
+<div class="controls"><label>Album artist<input id="artist" type="text"></label><label>Album title<input id="album" type="text"></label></div>
+<p id="discovery" class="muted" role="status">Reading album page…</p>
+<div class="actions"><button id="refresh" type="button">Read album page again</button><button id="all" type="button">Select all</button><button id="none" type="button">Select none</button></div>
+<ol id="tracks"></ol>
+<details><summary>Add a missing track link manually</summary><div class="controls"><label>Track title<input id="newTitle" type="text"></label><label>Genius song URL<input id="newUrl" type="url"></label><button id="add">Add track</button></div></details>
+<p class="muted">Confirm the list matches the album edition, including track order. Unselected tracks remain in the manifest as missing. The extension will stop on a blocked page or a failed navigation. It does not circumvent site restrictions.</p>
+<label class="confirm"><input id="confirmed" type="checkbox"> I have reviewed the album and tracklist.</label>
+<div class="actions"><button id="save" disabled>Choose folder and capture lyrics</button><button id="cancel" disabled>Stop after current operation</button></div>
+<div id="status" role="status" aria-live="polite">Ready after discovery.</div>
+</main><script src="album-dom.js"></script><script src="album.js"></script></body></html>
